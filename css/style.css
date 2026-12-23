@@ -190,6 +190,14 @@ p{max-width:62ch;text-wrap:pretty}
 /* Screens cannot draw a line thinner than one dot, so it is also see-through, more so on ordinary screens */
 @media (max-resolution:1.4dppx){.gallery button{border-color:rgb(255 255 255/.25)}}
 .gallery button[hidden]{display:none}
+/* Only the first nine photos (four full rows) show until "Show all" is pressed */
+.gallery.short button:nth-child(n+10){display:none}
+.more{display:flex;width:fit-content;margin:2rem auto 0;background:none;cursor:pointer}
+.more[hidden]{display:none}
+/* Photos rise into place as they are scrolled to */
+.gallery .wait{opacity:0;transform:translateY(36px)}
+.gallery .rise{animation:rise .55s var(--ease) var(--late,0s) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
 .gallery .tall{grid-row:span 2}
 .gallery .wide-pic{grid-column:span 2}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}

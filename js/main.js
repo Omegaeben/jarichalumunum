@@ -98,6 +98,33 @@ function show(i) {
 function filter(cat) {
   $$(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === cat));
   shots.forEach(s => { s.hidden = cat !== "all" && s.dataset.cat !== cat; });
+  category = cat;
+  shorten();
+}
+/* Start with a short gallery; the full-size view still steps through every photo */
+const gallery = $("#gallery"), more = $("#more");
+let category = "all", expanded = false;
+function shorten() {
+  gallery.classList.toggle("short", category === "all" && !expanded);
+  more.hidden = category !== "all";
+  more.textContent = expanded ? "Show fewer photos" : `Show all ${shots.length} photos`;
+  more.setAttribute("aria-expanded", expanded);
+}
+more.addEventListener("click", () => {
+  expanded = !expanded;
+  shorten();
+  if (expanded) shots[9].focus({ preventScroll: true });
+  else $("#work").scrollIntoView();
+});
+shorten();
+/* Photos rise in one after another as they come into view, once each */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const rise = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+    e.target.style.setProperty("--late", `${Math.min(i, 5) * .08}s`);
+    e.target.classList.replace("wait", "rise");
+    rise.unobserve(e.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  shots.forEach(s => { s.classList.add("wait"); rise.observe(s); s.addEventListener("animationend", () => s.classList.remove("rise")); });
 }
 $$(".filters button").forEach(b => b.addEventListener("click", () => filter(b.dataset.filter)));
 shots.forEach(s => s.addEventListener("click", () => show(visible().indexOf(s))));
