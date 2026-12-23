@@ -524,3 +524,9 @@ dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 /* Keep everything on the same left and right edges */
 @media (min-width:821px){.why h2::after{display:block;margin:1rem 0 0}}
 @media (max-width:640px){.stamp{margin-right:0}.zim{width:calc(100% - 1.5rem)}}
+
+/* Our work: every filter button is the same size */
+.filters{display:grid;grid-template-columns:repeat(5,7.5rem);gap:.6rem}
+.filters button{width:100%;min-height:46px;padding:.3rem .4rem;text-align:center;white-space:nowrap}
+@media (max-width:760px){.filters{width:100%;grid-template-columns:repeat(3,1fr)}}
+@media (max-width:350px){.filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.filters button{padding-inline:0;font-size:var(--s)}}
