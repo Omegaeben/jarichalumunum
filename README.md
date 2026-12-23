@@ -28,7 +28,7 @@ Placeholders still to replace:
 | --- | --- | --- |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
 
-Some pictures are examples, not photos of Jaricha's own work: the `hero-` files, `step-1-contact`, `step-3-quote`, `questions`, `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Jaricha has confirmed permission to use every picture on the site.
+Some pictures are examples, not photos of Jaricha's own work: the `hero-` files, `step-1-contact`, `step-3-quote`, `questions`, `product-sliding-window`, `sliding-track`, `sliding-pane`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Jaricha has confirmed permission to use every picture on the site.
 
 ## Still to confirm
 
