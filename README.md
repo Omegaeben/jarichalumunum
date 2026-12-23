@@ -8,22 +8,13 @@ Save your photo in `assets/img/` under the same file name as the placeholder. It
 
 | File | What to show | Suggested size |
 | --- | --- | --- |
-| `about-main.jpg` | Workshop or team at work | 900 × 1000 |
-| `about-small.jpg` | Close-up of a frame | 500 × 500 |
-| `product-floor-to-ceiling.jpg` | Floor-to-ceiling window | 900 × 600 |
 | `product-shower.jpg` | Shower cubicle | 900 × 600 |
 | `product-repairs.jpg` | Installation or repair | 900 × 600 |
-| `work-sliding-window.jpg` | Finished job: sliding window | 900 × 700 |
-| `work-floor-to-ceiling.jpg` | Finished job: floor-to-ceiling windows | 1400 × 700 |
-| `work-sliding-door.jpg` | Finished job: sliding doors | 900 × 700 |
 | `work-shopfront.jpg` | Finished job: shopfront | 900 × 700 |
 | `work-office-partition.jpg` | Finished job: office partition | 900 × 700 |
-| `work-casement.jpg` | Finished job: casement windows | 900 × 700 |
-| `work-house.jpg` | Finished job: whole house | 900 × 700 |
 | `step-1-contact.jpg` | Customer with house plans | 800 × 520 |
 | `step-2-measure.jpg` | Measuring on site | 800 × 520 |
 | `step-3-quote.jpg` | Going through the quote | 800 × 520 |
-| `step-4-install.jpg` | Fitting a frame | 800 × 520 |
 | `questions.jpg` | Frame colours and glass samples | 800 × 600 |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
 | `person-alfred.jpg` | Alfred | 400 × 400 |
