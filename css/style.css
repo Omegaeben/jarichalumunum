@@ -129,7 +129,7 @@ p{max-width:62ch;text-wrap:pretty}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-bottom:4px solid var(--line);background:#fff;transition:border-color .2s,transform .2s ease-out}
 .card:focus-within{border-color:var(--gold)}
 .pic{position:relative}
-.shot{position:relative;overflow:hidden}
+.shot{position:relative;isolation:isolate;overflow:hidden}
 .pic img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s var(--ease)}
 .go{position:absolute;left:1rem;top:1rem;width:46px;height:46px;display:grid;place-items:center;background:var(--gold);color:var(--oxford);transform:translateY(-68px);transition:transform .3s var(--ease)}
 .pic>svg{position:absolute;right:1rem;bottom:-1.4rem;width:104px;padding:.35rem;background:#fff;border-bottom:4px solid var(--gold);overflow:hidden}
@@ -295,7 +295,11 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
 .lb-nav button{min-height:46px;padding:.5rem 1.2rem;border:1px solid rgb(255 255 255/.5);background:none;color:#fff;border-radius:3px;font-weight:600}
 
 /* A flash of light across the glass */
-.shot::after,.gallery button::after,.style-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);transform:translateX(-101%);pointer-events:none}
+/* Light blue glass tint over a photo, under its label and the flash of light */
+.shot::before,.gallery button::before,.style-grid a::before{content:"";position:absolute;inset:0;z-index:1;background:rgb(120 195 240/.3);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
+.gallery span,.style-grid span,.go{z-index:2}
+.style-grid span{position:relative;background:#fff}
+.shot::after,.gallery button::after,.style-grid a::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);transform:translateX(-101%);pointer-events:none}
 
 /* Mouse only, so nothing sticks on touch screens */
 @media (hover:hover) and (pointer:fine){
@@ -323,6 +327,7 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
   .prices a:hover .ic{transform:translate(3px,-3px)}
   .prices a:hover .what b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
   .card .wa:hover{text-decoration:underline;text-underline-offset:4px}
+  :is(.card:hover .shot,.gallery button:hover,.style-grid a:hover)::before{opacity:1}
   :is(.card:hover .shot,.gallery button:hover,.style-grid a:hover)::after{transform:translateX(101%);transition:transform .6s ease-out}
 }
 
