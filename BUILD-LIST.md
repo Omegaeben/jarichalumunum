@@ -37,13 +37,14 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Testimonials: needs two or three real customer quotes, with permission
 - [ ] Suburb and month/year on gallery photos: needs the details for each job
 - [ ] Company numbers, such as years in business or jobs completed: needs true figures
-- [ ] Email address and opening hours
+- [ ] Email address
+- [ ] Closing time and opening days (the site says "Open from 8am")
 - [ ] Photos: Prophet, a customer with house plans, going through a quote
 - [ ] Email copy of each enquiry: needs the email address and a form service
 - [ ] Trust badges: only registrations Jaricha confirms it holds (company registration, tax clearance, CIFOZ, NSSA)
 - [ ] WhatsApp Business and Google Business Profile: set up by Jaricha; greeting, quick replies and profile text can be drafted
 - [ ] At launch: delete the `noindex` line in `index.html` so Google can list the site
-- [ ] Hosting: choose where the site goes online (Cloudflare's free plan would suit it)
+- [ ] Move from the GitHub address to Jaricha's own domain: needs the domain name
 
 ## 3. To decide
 

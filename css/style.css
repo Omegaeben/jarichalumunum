@@ -263,6 +263,7 @@ details p{padding:1.1rem 1.3rem 1.3rem}
 .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;padding-block:3.5rem}
 .details h3{color:var(--gold);margin-bottom:.4rem}
 .details a{display:block;width:fit-content;padding:.35rem 0;color:#fff;font-size:1.2rem;font-weight:600;text-decoration:none}
+.details .hours{margin-top:.4rem;color:#fff;font-weight:600}
 .details .map{font-size:1rem;text-decoration:underline;text-underline-offset:4px}
 address{font-style:normal;color:#fff;font-size:1.12rem}
 

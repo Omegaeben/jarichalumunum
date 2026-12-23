@@ -30,9 +30,10 @@ Placeholders still to replace:
 | `step-3-quote.jpg` | Going through the quote | 800 × 520 |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
 
-Some pictures are examples, not photos of Jaricha's own work: `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Confirm you may use them, or replace them the same way, before the site goes live.
+Some pictures are examples, not photos of Jaricha's own work: `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Jaricha has confirmed permission to use every picture on the site.
 
 ## Still to confirm
 
-- **Email and opening hours:** ready to fill in under "TO ADD" in the contact section of `index.html`.
+- **Email:** ready to fill in under "TO ADD" in the contact section of `index.html`.
+- **Opening hours:** the site says "Open from 8am"; the days and closing time are still needed.
 - **WhatsApp number:** set at the top of `js/main.js`, and in the `wa.me` links in `index.html`. It uses Alfred's first number from the flier, +263 772 318 431.
