@@ -35,7 +35,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Prices still missing: shopfronts, floor-to-ceiling windows, showers, custom frames and repairs
 - [ ] The original, larger driveway gate photo (the one on the site is small)
 - [ ] Testimonials: needs two or three real customer quotes, with permission
-- [ ] Town and year on the other 16 gallery photos (done for Mutare, Chiredzi, Marondera and Beitbridge)
+- [ ] Town and year on the other 16 gallery photos (done for Harare, Mutare, Chiredzi, Marondera and Beitbridge)
 - [ ] Years in business (114 projects completed is already on the site)
 - [ ] Email address
 - [ ] Closing time and opening days (the site says "Open from 8am")
