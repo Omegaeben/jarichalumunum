@@ -136,7 +136,13 @@ form.addEventListener("input", e => {
   if (id === "h") $("#hr").value = f.h.value;
   draw();
 });
-$$("[data-type]").forEach(a => a.addEventListener("click", () => setType(a.dataset.type)));
+$$("[data-type]").forEach(a => a.addEventListener("click", () => {
+  setType(a.dataset.type);
+  // Note the chosen style, but never overwrite something the visitor typed
+  if (!f.notes.value || /^Style I like: [^\n]*$/.test(f.notes.value)) {
+    f.notes.value = a.dataset.style ? `Style I like: ${a.dataset.style}` : "";
+  }
+}));
 form.addEventListener("submit", e => {
   e.preventDefault();
   const lines = [

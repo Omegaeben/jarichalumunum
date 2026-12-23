@@ -1,4 +1,4 @@
-# Jaricha Aluminium & Glass website
+# Jaricha Glass & Aluminum website
 
 A static website: plain HTML, CSS and JavaScript, with nothing to install or build. Open `index.html`, or upload the folder to any web host.
 
@@ -10,13 +10,8 @@ Save your photo in `assets/img/` under the same file name as the placeholder. It
 | --- | --- | --- |
 | `about-main.jpg` | Workshop or team at work | 900 × 1000 |
 | `about-small.jpg` | Close-up of a frame | 500 × 500 |
-| `product-sliding-window.jpg` | Sliding window | 900 × 600 |
-| `product-casement.jpg` | Casement window | 900 × 600 |
 | `product-floor-to-ceiling.jpg` | Floor-to-ceiling window | 900 × 600 |
-| `product-sliding-door.jpg` | Sliding or folding door | 900 × 600 |
-| `product-shopfront.jpg` | Shopfront | 900 × 600 |
 | `product-shower.jpg` | Shower cubicle | 900 × 600 |
-| `product-custom.jpg` | Custom frame | 900 × 600 |
 | `product-repairs.jpg` | Installation or repair | 900 × 600 |
 | `work-sliding-window.jpg` | Finished job: sliding window | 900 × 700 |
 | `work-floor-to-ceiling.jpg` | Finished job: floor-to-ceiling windows | 1400 × 700 |
@@ -30,9 +25,10 @@ Save your photo in `assets/img/` under the same file name as the placeholder. It
 | `step-3-quote.jpg` | Going through the quote | 800 × 520 |
 | `step-4-install.jpg` | Fitting a frame | 800 × 520 |
 | `questions.jpg` | Frame colours and glass samples | 800 × 600 |
-| `project.jpg` | A finished home | 900 × 650 |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
 | `person-alfred.jpg` | Alfred | 400 × 400 |
+
+Some pictures are examples, not photos of Jaricha's own work: `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Confirm you may use them, or replace them the same way, before the site goes live.
 
 The five `.webp` photos were cropped from the flier and are low resolution. Replace them with the originals when available.
 
