@@ -66,19 +66,27 @@ $(".about").addEventListener("pointermove", e => {
   if (e.pointerType === "mouse") frame.style.setProperty("--glint", `${(e.clientX / innerWidth - .5) * -90}%`);
 });
 
-/* Product drawings: open on hover or focus; on touch screens, open once as they scroll in */
-$$(".card").forEach(card => {
-  const live = on => card.classList.toggle("live", on);
-  card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") live(true); });
-  card.addEventListener("pointerleave", () => live(false));
-  card.addEventListener("focusin", () => live(true));
-  card.addEventListener("focusout", () => live(false));
-});
-if (matchMedia("(hover: none)").matches) {
-  const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle("live", e.isIntersecting)),
-    { rootMargin: "-30% 0px -30% 0px" });
-  $$(".card").forEach(c => io.observe(c));
-}
+/* What we make: opening one product closes the last, and the rest slide to their new places */
+const picks = $$(".pick"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+picks.forEach(pick => $("button", pick).addEventListener("click", () => {
+  if (pick.classList.contains("open")) return;
+  const tops = () => picks.map(p => p.getBoundingClientRect().top);
+  const before = tops();
+  picks.forEach(p => {
+    p.classList.toggle("open", p === pick);
+    p.classList.remove("live");
+    $("button", p).setAttribute("aria-expanded", p === pick);
+  });
+  // On phones, keep the tapped product where the finger is
+  if (innerWidth <= 820) scrollBy({ top: pick.getBoundingClientRect().top - before[picks.indexOf(pick)], behavior: "instant" });
+  const after = tops();
+  if (!calm.matches && innerWidth > 820) picks.forEach((p, i) => {
+    // Only the rows move: the photo sits in its own column
+    const move = [{ transform: `translateY(${before[i] - after[i]}px)` }, { transform: "none" }];
+    if (before[i] !== after[i]) [$("h3", p), $(".info", p)].forEach(el => el.animate(move, { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }));
+  });
+  setTimeout(() => pick.classList.toggle("live", pick.classList.contains("open")), 450); // then its drawing moves
+}));
 
 /* Gallery */
 const shots = $$(".gallery button"), box = $("#lightbox");
