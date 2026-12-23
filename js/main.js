@@ -90,7 +90,8 @@ function show(i) {
   const img = $("img", list[current]);
   $("#lb-img").src = img.src; // the largest copy
   $("#lb-img").alt = img.alt;
-  $("#lb-cap").textContent = $("span", list[current]).textContent;
+  const cap = $("span", list[current]), where = $("small", cap);
+  $("#lb-cap").textContent = cap.firstChild.textContent + (where ? ", " + where.textContent : "");
   $(".lb-nav").hidden = list.length < 2;
   if (!box.open) box.showModal();
 }
