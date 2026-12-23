@@ -6,7 +6,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 
 **Top of the page**
 
-- [x] Full-width job photo, fine lines and stepped tabs like the Rebuilders template
+- [x] Full-width photo, fine lines and stepped tabs like the Rebuilders template
 - [x] Homes, Businesses and Repairs tabs that change the photo, the words and the quote form
 - [x] Opening window moved from the top of the page to About us
 - [x] "Based in Beitbridge, working across Zimbabwe"
@@ -39,7 +39,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Company numbers, such as years in business or jobs completed: needs true figures
 - [ ] Email address
 - [ ] Closing time and opening days (the site says "Open from 8am")
-- [ ] Photos: Prophet, a customer with house plans, going through a quote
+- [ ] Photo of Prophet
 - [ ] Email copy of each enquiry: needs the email address and a form service
 - [ ] Trust badges: only registrations Jaricha confirms it holds (company registration, tax clearance, CIFOZ, NSSA)
 - [ ] WhatsApp Business and Google Business Profile: set up by Jaricha; greeting, quick replies and profile text can be drafted

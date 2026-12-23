@@ -20,7 +20,7 @@ OUT = ROOT / "assets/img"
 def sizes(name):
     """(width, quality) pairs. Hero photos sit behind a dark tint, so they can be compressed harder."""
     if name.startswith("hero-"):
-        return [(480, 24)] if name.endswith("-phone") else [(800, 42), (1200, 42)]
+        return [(480, 24)] if name.endswith("-phone") else [(800, 42), (1200, 42), (1600, 42)]
     return [(320, 60), (480, 60), (800, 64)]
 
 

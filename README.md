@@ -26,11 +26,9 @@ Placeholders still to replace:
 
 | File | What to show | Suggested size |
 | --- | --- | --- |
-| `step-1-contact.jpg` | Customer with house plans | 800 × 520 |
-| `step-3-quote.jpg` | Going through the quote | 800 × 520 |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
 
-Some pictures are examples, not photos of Jaricha's own work: `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Jaricha has confirmed permission to use every picture on the site.
+Some pictures are examples, not photos of Jaricha's own work: the `hero-` files, `step-1-contact`, `step-3-quote`, `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Jaricha has confirmed permission to use every picture on the site.
 
 ## Still to confirm
 
