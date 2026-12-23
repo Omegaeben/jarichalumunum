@@ -11,7 +11,6 @@ Save your photo in `assets/img/` under the same file name as the placeholder. It
 | `step-1-contact.jpg` | Customer with house plans | 800 × 520 |
 | `step-3-quote.jpg` | Going through the quote | 800 × 520 |
 | `person-prophet.jpg` | Prophet | 400 × 400 |
-| `person-alfred.jpg` | Alfred | 400 × 400 |
 
 Some pictures are examples, not photos of Jaricha's own work: `product-sliding-window`, `product-casement`, `product-sliding-door`, `product-shopfront`, `product-custom`, `project` and every `style-` file. Confirm you may use them, or replace them the same way, before the site goes live.
 
