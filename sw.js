@@ -1,6 +1,6 @@
 // Keeps a copy of the site on the visitor's phone, so repeat visits use little data and work on poor signal.
 // tools/build.sh changes VERSION on every build, which clears the old copy.
-const VERSION = "20261223180812";
+const VERSION = "20261223181538";
 const CORE = ["./", "assets/logo/logo-light.svg", "assets/fonts/archivo-headings.woff2", "assets/fonts/figtree-latin-wght-normal.woff2"];
 
 self.addEventListener("install", e => {
