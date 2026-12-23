@@ -82,6 +82,9 @@ p{max-width:62ch;text-wrap:pretty}
 .base .ic{color:var(--gold);flex:none}
 .hero-text .abroad{margin-top:.6rem}
 #abroad{scroll-margin-top:30vh}
+/* Bigger touch areas around small links, without moving anything */
+:is(.topbar a,.hero .count,.abroad a){position:relative}
+:is(.topbar a,.hero .count,.abroad a)::after{content:"";position:absolute;inset:-9px -4px}
 .abroad a{display:inline-block;color:#fff;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:.25em}
 .qs p a{color:var(--indigo);font-weight:700}
 

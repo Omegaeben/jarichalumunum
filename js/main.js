@@ -101,7 +101,10 @@ new IntersectionObserver(([e], io) => {
 const views = $$(".view").map(view => {
   const strip = $(".strip", view), pics = $$("img", strip), next = $(".next", view), count = $(".count", view), dots = $(".dots", view);
   let at = 0, timer;
-  const ready = () => { pics[(at + 1) % pics.length].loading = "eager"; }; // fetch one photo ahead
+  const ready = () => [at, (at + 1) % pics.length].forEach(i => { // this photo and the one after it; the rest wait
+    const p = pics[i];
+    if (p.dataset.srcset) { p.loading = "eager"; p.srcset = p.dataset.srcset; p.removeAttribute("data-srcset"); }
+  });
   const mark = () => { count.textContent = `Photo ${at + 1} of ${pics.length}`; ready(); };
   if (next) {
     next.addEventListener("click", () => {
