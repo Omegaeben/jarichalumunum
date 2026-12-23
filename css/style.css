@@ -178,7 +178,9 @@ p{max-width:62ch;text-wrap:pretty}
 .filters button{min-height:44px;padding:.4rem 1rem;border:0;background:var(--indigo);color:#fff;font-weight:650}
 .filters [aria-pressed=true]{background:var(--gold);color:var(--oxford)}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
-.gallery button{position:relative;padding:0;border:1pt solid #fff;background:#fff;overflow:hidden;transition:border-color .2s}
+.gallery button{position:relative;padding:0;border:.5pt solid #fff;background:#fff padding-box;overflow:hidden;transition:border-color .2s}
+/* Ordinary screens cannot draw a line thinner than 1px, so soften it instead */
+@media (max-resolution:1.4dppx){.gallery button{border-color:rgb(255 255 255/.5)}}
 .gallery button[hidden]{display:none}
 .gallery .tall{grid-row:span 2}
 .gallery .wide-pic{grid-column:span 2}
