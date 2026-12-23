@@ -108,10 +108,11 @@ p{max-width:62ch;text-wrap:pretty}
 @keyframes shut-right{from{transform:rotateY(62deg)}}
 
 /* Why aluminium */
-.why{padding-block:clamp(3rem,5vw,4.5rem)}
+.why{background:#fff;padding-block:clamp(3rem,5vw,4.5rem) clamp(4rem,7vw,6.5rem)}
 .why .wrap{display:grid;grid-template-columns:minmax(200px,.8fr) 3fr;gap:2rem 3rem}
 .why ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
-.why li{border-top:3px solid var(--gold);padding-top:1rem}
+.why li{display:flex;flex-direction:column;border-top:3px solid var(--gold);padding-top:1rem}
+.why img{width:100%;max-width:220px;height:auto;margin-top:auto;padding-top:1.6rem}
 .why h2{font-size:clamp(1.6rem,2.4vw,2rem)}
 .why li p{margin-top:.4rem;font-size:1rem}
 
@@ -437,6 +438,8 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
   .topbar .wrap{gap:.5rem}
   .topbar .wide{display:none}
   .prices ul,.why ul,.process ol,.fields{grid-template-columns:1fr}
+  .why li{display:grid;grid-template-columns:1fr 120px;grid-template-rows:auto 1fr;column-gap:1.2rem}
+  .why img{grid-area:1/2/3;padding:0;margin:0}
   .btns .btn,.cta .btn{flex:1 1 100%;width:100%}
   .gallery span{padding:.4rem .6rem;font-size:.95rem}
 }
