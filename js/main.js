@@ -90,10 +90,10 @@ picks.forEach(pick => $("button", pick).addEventListener("click", () => {
 
 /* Photos inside each product: the arrow steps along and loops; on phones they can also be swiped */
 const views = $$(".view").map(view => {
-  const strip = $(".strip", view), pics = $$("img", strip), next = $(".next", view), count = $(".count", view);
+  const strip = $(".strip", view), pics = $$("img", strip), next = $(".next", view), count = $(".count", view), dots = $(".dots", view);
   let at = 0, timer;
   const ready = () => { pics[(at + 1) % pics.length].loading = "eager"; }; // fetch one photo ahead
-  const mark = () => { count.textContent = `${at + 1}/${pics.length}`; ready(); };
+  const mark = () => { count.textContent = `Photo ${at + 1} of ${pics.length}`; ready(); };
   if (next) {
     next.addEventListener("click", () => {
       at = (at + 1) % pics.length;
@@ -101,6 +101,7 @@ const views = $$(".view").map(view => {
       mark();
     });
     strip.addEventListener("scroll", () => {
+      if (strip.clientWidth) dots.style.setProperty("--at", strip.scrollLeft / strip.clientWidth);
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (strip.clientWidth) { at = Math.round(strip.scrollLeft / strip.clientWidth); mark(); }
