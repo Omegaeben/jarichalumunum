@@ -55,3 +55,9 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - Blog and newsletter, unless someone will keep them updated
 - Self-moving slides; the tabs at the top change only when tapped
 - Floating badges, pulsing rings, scrolling banners and scroll fade-ins, because they use battery and distract from the photos
+
+## Ideas from jrgzimbabwe.com and Frontline Contracting
+
+- [x] Map of towns with finished jobs (add a town in the `#towns` section of `index.html`)
+- [ ] Awards and certificates: needs clear photos or scans; only the Beitbridge Business Expo 2023 certificate so far
+- [ ] Clients and partners: needs real names, logos and each one's permission
