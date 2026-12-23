@@ -127,7 +127,7 @@ picks.forEach((p, i) => $("button", p).addEventListener("click", () => views[i](
 
 /* Gallery */
 const shots = $$(".gallery button"), box = $("#lightbox");
-let current = 0;
+let current = 0, spot = null; // spot = where the page was when a photo opened
 const visible = () => shots.filter(s => !s.hidden);
 function show(i) {
   const list = visible();
@@ -138,8 +138,47 @@ function show(i) {
   const cap = $("span", list[current]), where = $("small", cap);
   $("#lb-cap").textContent = cap.firstChild.textContent + (where ? ", " + where.textContent : "");
   $(".lb-nav").hidden = list.length < 2;
-  if (!box.open) box.showModal();
+  if (!box.open) {
+    box.showModal();
+    document.documentElement.classList.add("locked");
+    spot = scrollY;
+    history.scrollRestoration = "manual"; // we put the page back ourselves
+    history.pushState({ photo: true }, ""); // so the phone's Back button closes the photo, not the site
+  }
 }
+/* Closing: however the photo was closed, step back over the history entry it added */
+let afterPhoto = null;
+const closed = () => {
+  if (spot === null) return;
+  const go = afterPhoto;
+  scrollTo({ top: spot, behavior: "instant" });
+  afterPhoto = spot = null;
+  history.scrollRestoration = "auto";
+  if (go) setTimeout(go, 60);
+};
+box.addEventListener("close", () => {
+  document.documentElement.classList.remove("locked");
+  if (history.state && history.state.photo) history.back(); else closed();
+});
+addEventListener("popstate", () => { if (box.open) box.close(); else closed(); });
+/* Swipe between photos */
+let fromX = 0, fromY = 0;
+box.addEventListener("touchstart", e => { fromX = e.touches.length === 1 ? e.touches[0].clientX : NaN; fromY = e.touches[0].clientY; }, { passive: true });
+box.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - fromX, dy = e.changedTouches[0].clientY - fromY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+}, { passive: true });
+/* Ask for something like the photo on screen */
+const LIKE = { windows: "casement", shopfronts: "shopfront", showers: "shower", gates: "driveway-gate" };
+const DOORS = { "work-folding-black": "folding-door", "work-folding-brown": "folding-door", "work-folding-door": "folding-door", "work-sliding-door": "sliding-door",
+  "work-mutare": "double-door", "work-diamond-door": "double-door", "work-chevron-door": "double-door", "work-octagon-door": "double-door", "work-double-door": "double-door", "work-brick-front": "custom" };
+$("#lb-quote").addEventListener("click", () => {
+  const s = visible()[current], name = $("span", s).firstChild.textContent;
+  setType(LIKE[s.dataset.cat] || DOORS[s.dataset.id] || "single-door");
+  choose(name, $("img", s));
+  afterPhoto = () => $("#quote").scrollIntoView();
+  box.close();
+});
 function filter(cat) {
   $$(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === cat));
   shots.forEach(s => { s.hidden = cat !== "all" && s.dataset.cat !== cat; });
@@ -203,7 +242,7 @@ const TYPES = {
   "custom":           { name: "Custom frame", w: 1500, h: 2100, pane: 800, mark: "cross" },
   "repairs":          { name: "Installation or repair", w: 1200, h: 1200, pane: 900 },
 };
-const COLOURS = { "Dark": "#11171B", "Light": "#F4F6F7", "Not sure yet": "#8E9BA5" };
+const COLOURS = { "Dark": "#11171B", "Brown or bronze": "#54392A", "Light": "#F4F6F7", "Not sure yet": "#8E9BA5" };
 const GLASS = { "Clear": "#BFDCEB", "Frosted": "#E9EFF2", "Tinted": "#6F8794", "Not sure yet": "#BFDCEB" };
 const form = $("#builder"), f = form.elements;
 f.type.innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join("");
@@ -231,12 +270,13 @@ function draw() {
     }[t.mark];
     if (line) s += `<path d="${line}" fill="none" stroke="#003F66" stroke-width="1.6" ${t.mark === "hinge" || t.mark === "fold" ? 'stroke-dasharray="5 4"' : ""}/>`;
   }
-  const by = y + H + 18, lx = x - 16;
-  s += `<path d="M${x} ${by}H${x + W}M${x} ${by - 5}v10M${x + W} ${by - 5}v10M${lx} ${y}V${y + H}M${lx - 5} ${y}h10M${lx - 5} ${y + H}h10" stroke="#FFB915" stroke-width="1.5"/>`
+  const by = y + H + 18, lx = x - 16, unsure = f.unsure.checked;
+  if (!unsure) s += `<path d="M${x} ${by}H${x + W}M${x} ${by - 5}v10M${x + W} ${by - 5}v10M${lx} ${y}V${y + H}M${lx - 5} ${y}h10M${lx - 5} ${y + H}h10" stroke="#FFB915" stroke-width="1.5"/>`
     + `<text x="${x + W / 2}" y="${by + 20}" text-anchor="middle" fill="#fff">${w} mm</text>`
     + `<text transform="translate(${lx - 9} ${y + H / 2}) rotate(-90)" text-anchor="middle" fill="#fff">${h} mm</text>`;
   $("#drawing").innerHTML = s;
-  $("#summary").textContent = `${f.qty.value || 1} × ${t.name}, ${w} × ${h} mm`;
+  $("#summary").textContent = `${f.qty.value || 1} × ${t.name}, ${unsure ? "we'll measure it" : `${w} × ${h} mm`}`;
+  $$(".range").forEach(x => { x.hidden = unsure; });
   $("#glass").hidden = t.mark === "bars";
   showGuide();
 }
@@ -248,7 +288,7 @@ function guide() {
   return {
     each: to ? `about US$${usd(from)}–${usd(to)} each` : `from ${"about" in row.dataset ? "about " : ""}US$${usd(from)} each`,
     size: w ? ("about" in row.dataset ? `, for a ${w} × ${h} mm size` : `, up to ${w} × ${h} mm`) : "",
-    bigger: w && (+f.w.value > +w || +f.h.value > +h),
+    bigger: w && !f.unsure.checked && (+f.w.value > +w || +f.h.value > +h),
   };
 }
 function showGuide() {
@@ -274,17 +314,26 @@ form.addEventListener("input", e => {
 });
 $$("[data-type]").forEach(a => a.addEventListener("click", () => {
   setType(a.dataset.type);
-  // Note the chosen style, but never overwrite something the visitor typed
-  if (!f.notes.value || /^Style I like: [^\n]*$/.test(f.notes.value)) {
-    f.notes.value = a.dataset.style ? `Style I like: ${a.dataset.style}` : "";
-  }
+  choose(a.dataset.style, $("img", a));
 }));
+/* The style or photo the visitor picked, shown at the top of the form */
+const chosen = $("#chosen");
+let style = "";
+function choose(name, img) {
+  style = name || "";
+  chosen.hidden = !style;
+  if (!style) return;
+  $("b", chosen).textContent = style;
+  $("img", chosen).src = img.currentSrc || img.src;
+}
+$("button", chosen).addEventListener("click", () => { choose(); f.type.focus({ preventScroll: true }); });
 form.addEventListener("submit", e => {
   e.preventDefault();
   const lines = [
     `Hello Jaricha, I'm ${f.name.value.trim()} from ${f.town.value.trim()}. I'd like a quote:`,
     `• ${f.qty.value} × ${TYPES[f.type.value].name}`,
-    `• Size: about ${f.w.value} mm wide × ${f.h.value} mm high`,
+    ...(style ? [`• Style I like: ${style}`] : []),
+    f.unsure.checked ? "• Size: not sure yet, please measure" : `• Size: about ${f.w.value} mm wide × ${f.h.value} mm high`,
     `• Frame colour: ${f.colour.value}`,
     ...($("#glass").hidden ? [] : [`• Glass: ${f.glass.value}`]),
     `• House plans: ${f.plans.value}`,

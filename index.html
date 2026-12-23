@@ -13,7 +13,7 @@
 <meta property="og:description" content="Custom aluminium windows, doors and shopfronts for homes and businesses in Zimbabwe.">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-headings.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261223194516">
+<link rel="stylesheet" href="css/style.css?v=20261223195122">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Jaricha Glass & Aluminum","slogan":"We Frame Your World","description":"Custom aluminium windows, doors and shopfronts for homes and businesses in Zimbabwe.","telephone":["+263774823386","+263772318431","+263711982083"],"address":{"@type":"PostalAddress","streetAddress":"1725 Impala Extension","addressLocality":"Beitbridge","addressCountry":"ZW"},"areaServed":{"@type":"Country","name":"Zimbabwe"}}
 </script>
@@ -43,6 +43,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#products">What we make</a>
+      <a class="phone" href="#prices">Prices</a>
       <a href="#work">Our work</a>
       <a href="#process">How it works</a>
       <a href="#questions">Questions</a>
@@ -358,6 +359,10 @@
     <p class="sub">Describe your frame and watch it take shape. Rough sizes are fine, we confirm them on site.</p>
     <form class="builder" id="builder">
       <div class="fields">
+        <div class="chosen full" id="chosen" hidden>
+          <img alt="" width="56" height="56"><p><small>Style you like</small><b></b></p>
+          <button type="button" aria-label="Remove this style">&times;</button>
+        </div>
         <label>What do you need?
           <select name="type" id="type"></select>
         </label>
@@ -372,9 +377,11 @@
           <label for="h">Height (mm)</label><input type="number" id="h" name="h" min="300" max="3000" step="10" inputmode="numeric" required>
           <input type="range" id="hr" min="300" max="3000" step="50" aria-label="Height slider">
         </div>
+        <label class="unsure full"><input type="checkbox" name="unsure">I don't know the sizes yet, please measure for me</label>
         <fieldset>
           <legend>Frame colour</legend>
           <label><input type="radio" name="colour" value="Dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="colour" value="Brown or bronze"><span>Brown / bronze</span></label>
           <label><input type="radio" name="colour" value="Light"><span>Light</span></label>
           <label><input type="radio" name="colour" value="Not sure yet"><span>Not sure yet</span></label>
         </fieldset>
@@ -474,8 +481,9 @@
   <button class="lb-close" aria-label="Close">&times;</button>
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
   <div class="lb-nav"><button data-step="-1">Previous</button><button data-step="1">Next</button></div>
+  <button class="btn btn-gold" id="lb-quote">Quote something like this <svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="js/main.js?v=20261223194516" defer></script>
+<script src="js/main.js?v=20261223195122" defer></script>
 </body>
 </html>
