@@ -12,6 +12,7 @@ $$("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa || "Hello Jaricha, I
 const menuBtn = $(".menu-btn"), nav = $("#nav");
 const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
 menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+$(".logo").addEventListener("click", () => setMenu(false)); // "#top" is the very top of the page; no element may use that id
 nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }

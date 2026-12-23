@@ -539,3 +539,4 @@ dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .bar a::before{content:"";position:absolute;z-index:-1;inset:0 38% 0 0;pointer-events:none;background:radial-gradient(ellipse 52% 100% at 100% 100%,transparent 99%,rgb(255 255 255/var(--shine)) 100%)}
 .bar a:first-child{background:var(--gold);--shine:.38}
 .bar a:last-child{background:var(--indigo);--shine:.2}
+.foot-logo{display:block;width:fit-content}
