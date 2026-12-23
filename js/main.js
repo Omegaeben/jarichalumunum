@@ -30,7 +30,7 @@ const head = $(".header"), shade = () => head.classList.toggle("clear", scrollY 
 addEventListener("scroll", shade, { passive: true });
 shade();
 
-/* Phones: the header and the WhatsApp bar slide away on the way down and return on the way up */
+/* Phones: the header slides away on the way down and returns on the way up; the WhatsApp bar stays */
 let lastY = scrollY;
 const tuck = on => document.documentElement.classList.toggle("tucked", on);
 addEventListener("scroll", () => {
@@ -65,7 +65,6 @@ $$(".steps button").forEach(b => b.addEventListener("click", () => {
   if ($("#hero-h").getBoundingClientRect().top < head.offsetHeight) scrollTo({ top: 0 });
 }));
 new IntersectionObserver(([e]) => $(".hero").classList.toggle("away", !e.isIntersecting)).observe($(".hero"));
-$(".abroad a").addEventListener("click", () => { $("#abroad").open = true; });
 let lastWidth = innerWidth; // phones fire resize when the address bar hides, so check the width really changed
 addEventListener("resize", () => {
   if (innerWidth !== lastWidth) { lastWidth = innerWidth; $(".hero-text").style.minHeight = ""; }

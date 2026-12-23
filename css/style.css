@@ -83,7 +83,6 @@ p{max-width:62ch;text-wrap:pretty}
 .count b{color:var(--gold);font:800 2.5rem/1 Archivo,sans-serif;font-stretch:112%}
 .base .ic{color:var(--gold);flex:none}
 .hero-text .abroad{margin-top:.6rem}
-#abroad{scroll-margin-top:30vh}
 /* Bigger touch areas around small links, without moving anything */
 :is(.topbar a,.hero .count,.abroad a){position:relative}
 :is(.topbar a,.hero .count,.abroad a)::after{content:"";position:absolute;inset:-9px -4px}
@@ -515,7 +514,7 @@ dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 /* Phones: products, prices and proof first; background reading after the quote form */
 @media (max-width:640px){
   main{display:flex;flex-direction:column}
-  .products{order:1}.prices{order:2}.work{order:3}.quote{order:4}.process{order:5}.styles{order:6}.why{order:7}.about{order:8}.towns{order:9}.faq{order:10}.contact{order:11}
+  .products{order:1}.prices{order:2}.work{order:3}.quote{order:4}.process{order:5}.diaspora{order:6}.styles{order:7}.why{order:8}.about{order:9}.towns{order:10}.faq{order:11}.contact{order:12}
   .steps button::after{background:var(--prussian)}
   .links .btn-line{display:none} /* WhatsApp is always in the bar below */
   .links .btn-gold{flex:1}
@@ -541,9 +540,21 @@ dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .bar a:last-child{background:#0A5C94;--shine:.19}
 .foot-logo{display:block;width:fit-content}
 
-/* Phones: header and bar slide away while scrolling down */
+/* Phones: the header slides away while scrolling down */
 @media (max-width:820px){
   .header{transition:background-color .25s,transform .28s ease-out,visibility .28s}
   .tucked .header{transform:translateY(-101%);visibility:hidden}
-  .tucked .bar{transform:translateY(130%);visibility:hidden}
 }
+
+/* Building from abroad */
+.diaspora{background:var(--wall);padding-block:var(--pad)}
+.diaspora .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem clamp(2.5rem,6vw,5rem);align-items:start}
+.diaspora ul{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 1.8rem}
+.diaspora li{border-top:3px solid var(--gold);padding-top:1rem}
+.diaspora li p{margin-top:.4rem}
+@media (max-width:820px){.diaspora .wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.diaspora{background:#fff}.diaspora ul{grid-template-columns:1fr;gap:1.4rem}.diaspora .btn{width:100%}}
+
+/* Quote form: three parts */
+.part{grid-column:1/-1;padding-bottom:.6rem;border-bottom:3px solid var(--gold)}
+.part:not(:first-of-type){margin-top:.8rem}

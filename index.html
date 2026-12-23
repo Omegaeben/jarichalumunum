@@ -13,7 +13,7 @@
 <meta property="og:description" content="Custom aluminium windows, doors and shopfronts for homes and businesses in Zimbabwe.">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-headings.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261223201714">
+<link rel="stylesheet" href="css/style.css?v=20261223202529">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Jaricha Glass & Aluminum","slogan":"We Frame Your World","description":"Custom aluminium windows, doors and shopfronts for homes and businesses in Zimbabwe.","telephone":["+263774823386","+263772318431","+263711982083"],"address":{"@type":"PostalAddress","streetAddress":"1725 Impala Extension","addressLocality":"Beitbridge","addressCountry":"ZW"},"areaServed":{"@type":"Country","name":"Zimbabwe"}}
 </script>
@@ -64,14 +64,14 @@
   <div class="wrap">
     <div class="hero-text">
       <h1 id="hero-h">Aluminium windows and doors, made to fit your space</h1>
-      <p id="hero-p">Jaricha Glass &amp; Aluminum makes and installs aluminium frames for homes, offices and commercial properties across Zimbabwe. Clean lines, strong frames and plenty of natural light.</p>
+      <p id="hero-p">We make and install aluminium frames for homes, offices and shops across Zimbabwe.</p>
       <div class="btns">
         <a class="btn btn-gold" href="#quote" id="hero-quote" data-type="casement">Get a free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-line" data-wa href="https://wa.me/263772318431" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp us</a>
       </div>
       <a class="count" href="#work"><b>114</b> projects completed</a>
       <p class="base"><svg class="ic"><use href="#i-pin"/></svg>Based in Beitbridge, working across Zimbabwe</p>
-      <p class="base abroad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Building back home from abroad? <a href="#abroad">See how we help</a></span></p>
+      <p class="base abroad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Building back home from abroad? <a href="#from-abroad">See how we help</a></span></p>
     </div>
   </div>
   <div class="steps" role="group" aria-label="What do you need?">
@@ -314,6 +314,22 @@
   </div>
 </section>
 
+<section class="diaspora" id="from-abroad">
+  <div class="wrap">
+    <div>
+      <h2>Building back home from abroad?</h2>
+      <p class="sub">You don't have to be in Zimbabwe to get your windows and doors done.</p>
+      <a class="btn btn-gold" data-wa="Hello Jaricha, I live outside Zimbabwe and I'm building a home there. I'd like a quote for windows and doors." href="https://wa.me/263772318431" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Message us from abroad</a>
+    </div>
+    <ul>
+      <li><h3>Send your plans</h3><p>Share your house plans or photos on WhatsApp and we'll prepare an estimate.</p></li>
+      <li><h3>We measure on site</h3><p>We visit the house and take the exact sizes.</p></li>
+      <li><h3>See the price first</h3><p>You get your quote before any work starts.</p></li>
+      <li><h3>Follow the progress</h3><p>We send photos and updates while we make and fit your frames.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- Starting prices. The quote form reads its guide price from the data- values, so change both the text and the data- values. -->
 <section class="prices" id="prices">
   <div class="wrap">
@@ -363,6 +379,7 @@
           <img alt="" width="56" height="56"><p><small>Style you like</small><b></b></p>
           <button type="button" aria-label="Remove this style">&times;</button>
         </div>
+        <h3 class="part">Your frame</h3>
         <label>What do you need?
           <select name="type" id="type"></select>
         </label>
@@ -378,6 +395,7 @@
           <input type="range" id="hr" min="300" max="3000" step="50" aria-label="Height slider">
         </div>
         <label class="unsure full"><input type="checkbox" name="unsure">I don't know the sizes yet, please measure for me</label>
+        <h3 class="part">Finish</h3>
         <fieldset>
           <legend>Frame colour</legend>
           <label><input type="radio" name="colour" value="Dark" checked><span>Dark</span></label>
@@ -392,18 +410,19 @@
           <label><input type="radio" name="glass" value="Tinted"><span>Tinted</span></label>
           <label><input type="radio" name="glass" value="Not sure yet"><span>Not sure yet</span></label>
         </fieldset>
-        <fieldset>
-          <legend>Do you have house plans?</legend>
-          <label><input type="radio" name="plans" value="Not yet" checked><span>Not yet</span></label>
-          <label><input type="radio" name="plans" value="Yes"><span>Yes</span></label>
-          <label><input type="radio" name="plans" value="Not needed"><span>Not needed</span></label>
-        </fieldset>
+        <h3 class="part">Your details</h3>
         <label>Your name
           <input type="text" name="name" autocomplete="name" required>
         </label>
         <label>Town or area
           <input type="text" name="town" autocomplete="address-level2" required>
         </label>
+        <fieldset>
+          <legend>Do you have house plans?</legend>
+          <label><input type="radio" name="plans" value="Not yet" checked><span>Not yet</span></label>
+          <label><input type="radio" name="plans" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="plans" value="Not needed"><span>Not needed</span></label>
+        </fieldset>
         <label class="full">Anything else? <small>(optional)</small>
           <textarea name="notes" rows="3"></textarea>
         </label>
@@ -484,6 +503,6 @@
   <button class="btn btn-gold" id="lb-quote">Quote something like this <svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="js/main.js?v=20261223201714" defer></script>
+<script src="js/main.js?v=20261223202529" defer></script>
 </body>
 </html>
