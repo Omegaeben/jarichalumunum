@@ -39,4 +39,4 @@ The five `.webp` photos were cropped from the flier and are low resolution. Repl
 ## Still to confirm
 
 - **Email and opening hours:** ready to fill in under "TO ADD" in the contact section of `index.html`.
-- **WhatsApp number:** set at the top of `js/main.js`, and in the `wa.me` links in `index.html`. It uses Prophet's number from the flier.
+- **WhatsApp number:** set at the top of `js/main.js`, and in the `wa.me` links in `index.html`. It uses Alfred's first number from the flier, +263 772 318 431.

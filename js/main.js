@@ -1,5 +1,5 @@
 // WhatsApp number that receives enquiries (country code first, digits only)
-const WHATSAPP = "263774823386";
+const WHATSAPP = "263772318431";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
