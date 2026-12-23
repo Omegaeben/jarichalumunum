@@ -88,6 +88,13 @@ picks.forEach(pick => $("button", pick).addEventListener("click", () => {
   setTimeout(() => pick.classList.toggle("live", pick.classList.contains("open")), 450); // then its drawing moves
 }));
 
+/* How it works: fetch the still background photo only when the reader is getting close */
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  $$(".still [data-srcset]").forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute("data-srcset"); });
+  io.disconnect();
+}, { rootMargin: "900px 0px" }).observe($("#process"));
+
 /* Photos inside each product: the arrow steps along and loops; on phones they can also be swiped */
 const views = $$(".view").map(view => {
   const strip = $(".strip", view), pics = $$("img", strip), next = $(".next", view), count = $(".count", view), dots = $(".dots", view);
