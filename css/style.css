@@ -444,6 +444,11 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
   .hero{--step:54px}
   .hero .wrap{padding-bottom:calc(var(--step)*3 + 1.8rem)}
   .hero-text{min-height:0}
+  /* One unbroken photo on phones: no bar lines, and the menu blur fades out instead of ending in an edge */
+  .lines{display:none}
+  .header.clear{border-color:transparent;background:linear-gradient(rgb(1 27 47/.6),transparent) border-box}
+  .header.clear::before{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+  .steps button{border-top-color:transparent}
   .bg::after{background:linear-gradient(rgb(1 27 47/.82),rgb(1 27 47/.6))}
   .frame{width:min(100% - 18px,460px);margin-inline:auto}
   .footer .wrap,.cta{grid-template-columns:1fr}
