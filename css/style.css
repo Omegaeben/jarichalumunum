@@ -71,7 +71,10 @@ p{max-width:62ch;text-wrap:pretty}
 .hero-text p{margin:1.4rem 0 2rem;color:#E4ECF1;font-size:1.12rem;max-width:44ch}
 .btns{display:flex;flex-wrap:wrap;gap:.9rem}
 .hero-text .base{display:flex;align-items:center;gap:.5rem;margin:1.6rem 0 0;font-size:1.02rem}
-.base .ic{color:var(--gold)}
+.base .ic{color:var(--gold);flex:none}
+.hero-text .abroad{margin-top:.6rem}
+.abroad a{display:inline-block;color:#fff;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:.25em}
+.qs p a{color:var(--indigo);font-weight:700}
 
 /* Each tab sits one step higher than the last, with the page showing underneath */
 .steps{position:absolute;inset:auto 0 0;z-index:3;align-items:end}
@@ -372,7 +375,7 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,40vw,230px)}
 }
 @media (max-width:560px){
-  .topbar{font-size:.85rem}
+  .topbar{font-size:min(.85rem,4.1vw)}
   .topbar .wrap{gap:.5rem}
   .topbar .wide{display:none}
   .prices ul,.cards,.why ul,.process ol,.fields{grid-template-columns:1fr}
