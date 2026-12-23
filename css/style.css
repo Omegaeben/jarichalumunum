@@ -70,7 +70,9 @@ p{max-width:62ch;text-wrap:pretty}
 .hero-text{min-height:22rem}
 .hero-text p{margin:1.4rem 0 2rem;color:#E4ECF1;font-size:1.12rem;max-width:44ch}
 .btns{display:flex;flex-wrap:wrap;gap:.9rem}
-.hero-text .base{display:flex;align-items:center;gap:.5rem;margin:1.6rem 0 0;font-size:1.02rem}
+.hero-text .base{display:flex;align-items:center;gap:.5rem;margin:.7rem 0 0;font-size:1.02rem}
+.count{display:flex;width:fit-content;align-items:center;gap:.7rem;margin-top:1.5rem;color:#fff;font-weight:700;font-size:1.12rem;text-decoration:none}
+.count b{color:var(--gold);font:800 2.5rem/1 Archivo,sans-serif;font-stretch:112%}
 .base .ic{color:var(--gold);flex:none}
 .hero-text .abroad{margin-top:.6rem}
 .abroad a{display:inline-block;color:#fff;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:.25em}
@@ -182,6 +184,7 @@ p{max-width:62ch;text-wrap:pretty}
 .filters{display:flex;flex-wrap:wrap;gap:.4rem}
 .filters button{min-height:44px;padding:.4rem 1rem;border:0;background:var(--indigo);color:#fff;font-weight:650}
 .filters [aria-pressed=true]{background:var(--gold);color:var(--oxford)}
+.work-head .sub{margin:.6rem 0 0;color:#DCE6ED}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
 .gallery button{position:relative;padding:0;border:.25pt solid rgb(255 255 255/.5);background:#fff padding-box;overflow:hidden;transition:border-color .2s}
 /* Screens cannot draw a line thinner than one dot, so it is also see-through, more so on ordinary screens */

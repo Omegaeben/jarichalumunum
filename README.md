@@ -32,6 +32,7 @@ Some pictures are examples, not photos of Jaricha's own work: the `hero-` files,
 
 ## Still to confirm
 
+- **Projects completed:** the site says 114, in the top section and in Our work in `index.html`. Update both when the number changes.
 - **Email:** ready to fill in under "TO ADD" in the contact section of `index.html`.
 - **Opening hours:** the site says "Open from 8am"; the days and closing time are still needed.
 - **WhatsApp number:** set at the top of `js/main.js`, and in the `wa.me` links in `index.html`. It uses Alfred's first number from the flier, +263 772 318 431.
