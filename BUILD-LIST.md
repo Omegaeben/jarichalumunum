@@ -42,6 +42,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Email copy of each enquiry: needs the email address and a form service
 - [ ] Trust badges: only registrations Jaricha confirms it holds (company registration, tax clearance, CIFOZ, NSSA)
 - [ ] WhatsApp Business and Google Business Profile: set up by Jaricha; greeting, quick replies and profile text can be drafted
+- [ ] At launch: delete the `noindex` line in `index.html` so Google can list the site
 - [ ] Hosting: choose where the site goes online (Cloudflare's free plan would suit it)
 
 ## 3. To decide
