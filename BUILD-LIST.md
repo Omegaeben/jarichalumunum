@@ -33,7 +33,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 ## 2. Waiting for information from Jaricha
 
 - [ ] Prices still missing: shopfronts, floor-to-ceiling windows, showers, custom frames and repairs
-- [ ] A photo of a driveway gate
+- [ ] The original, larger driveway gate photo (the one on the site is small)
 - [ ] Testimonials: needs two or three real customer quotes, with permission
 - [ ] Suburb and month/year on gallery photos: needs the details for each job
 - [ ] Company numbers, such as years in business or jobs completed: needs true figures
