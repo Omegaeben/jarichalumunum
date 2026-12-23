@@ -363,7 +363,7 @@ address{font-style:normal;color:#fff;font-size:var(--l)}
 .bar a{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:.55rem;font-weight:700;font-size:var(--m);text-decoration:none;color:#fff}
 .bar a:first-child{flex:1.5;background:var(--gold);color:var(--oxford)}
 .bar .ic{width:1.35em;height:1.35em}
-.bar.away{transform:translateY(100%);visibility:hidden}
+.bar.away,.bar.moving{transform:translateY(130%);visibility:hidden}
 
 dialog{border:0;padding:0;background:none;color:#fff;max-width:min(94vw,640px);margin:auto}
 dialog::backdrop{background:rgb(1 27 47/.93)}

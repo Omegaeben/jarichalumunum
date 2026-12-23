@@ -30,7 +30,7 @@ const head = $(".header"), shade = () => head.classList.toggle("clear", scrollY 
 addEventListener("scroll", shade, { passive: true });
 shade();
 
-/* Phones: the header slides away on the way down and returns on the way up; the WhatsApp bar stays */
+/* Phones: the header slides away on the way down and returns on the way up */
 let lastY = scrollY;
 const tuck = on => document.documentElement.classList.toggle("tucked", on);
 addEventListener("scroll", () => {
@@ -41,6 +41,17 @@ addEventListener("scroll", () => {
   lastY = y;
 }, { passive: true });
 head.addEventListener("focusin", () => tuck(false)); // never hide what the keyboard is on
+
+/* Phones: WhatsApp and Call us step aside while the page moves and return after a 2 second pause */
+const PAUSE = 2000;
+let restY = scrollY, pause;
+const rest = () => { clearTimeout(pause); restY = scrollY; $(".bar").classList.remove("moving"); };
+addEventListener("scroll", () => {
+  if (Math.abs(scrollY - restY) > 6) $(".bar").classList.add("moving");
+  clearTimeout(pause);
+  pause = setTimeout(rest, PAUSE);
+}, { passive: true });
+$(".bar").addEventListener("focusin", rest);
 
 /* Hero tabs: change the photo and words */
 const NEEDS = {
