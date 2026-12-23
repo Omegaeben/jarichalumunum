@@ -57,11 +57,17 @@ p{max-width:62ch;text-wrap:pretty}
 .menu-btn{display:none}
 
 /* Hero: photo of our own work, fine lines like glazing bars, and stepped tabs */
-.hero{--step:68px;position:relative;margin-top:-79px;background:var(--oxford);overflow:hidden}
+.hero{--step:68px;position:relative;margin-top:-79px;background:var(--oxford);overflow:hidden;overflow:clip}
 .bg,.bg picture,.lines{position:absolute;inset:0}
+.bg{overflow:hidden;overflow:clip}
 .bg picture{opacity:0;transition:opacity .35s ease-out}
 .bg .on{opacity:1}
-.bg img{width:100%;height:100%;object-fit:cover}
+.bg img{width:100%;height:100%;object-fit:cover;animation:drift 12s ease-in-out infinite alternate}
+/* A slow drift that never stops; each photo leans its own way. Paused once the hero is off screen */
+@keyframes drift{from{transform:scale(1.04) translate(var(--x,1.5%),1%)}to{transform:scale(1.13) translate(calc(var(--x,1.5%)*-1.8),-2%)}}
+.bg [data-bg=businesses]{--x:-1.5%}
+.bg [data-bg=repairs]{--x:.8%}
+.hero.away .bg img{animation-play-state:paused}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(1 27 47/.9),rgb(1 27 47/.62) 45%,rgb(1 27 47/.1))}
 .lines,.steps{display:grid;grid-template-columns:1fr 1fr 1fr}
 .lines i{border-right:1px solid rgb(255 255 255/.24)}

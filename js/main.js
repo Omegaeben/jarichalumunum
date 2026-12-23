@@ -51,6 +51,7 @@ $$(".steps button").forEach(b => b.addEventListener("click", () => {
   // On phones the tabs sit below the words, so bring the change into view
   if ($("#hero-h").getBoundingClientRect().top < head.offsetHeight) scrollTo({ top: 0 });
 }));
+new IntersectionObserver(([e]) => $(".hero").classList.toggle("away", !e.isIntersecting)).observe($(".hero"));
 let lastWidth = innerWidth; // phones fire resize when the address bar hides, so check the width really changed
 addEventListener("resize", () => {
   if (innerWidth !== lastWidth) { lastWidth = innerWidth; $(".hero-text").style.minHeight = ""; }
