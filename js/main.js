@@ -29,7 +29,7 @@ const head = $(".header"), shade = () => head.classList.toggle("clear", scrollY 
 addEventListener("scroll", shade, { passive: true });
 shade();
 
-/* Hero tabs: change the photo and words, then open the window again */
+/* Hero tabs: change the photo and words */
 const NEEDS = {
   homes: { h: $("#hero-h").textContent, p: $("#hero-p").textContent, type: "casement" },
   businesses: { h: "Smart glass fronts for shops and offices", p: "Shopfronts, entrances and office partitions that keep your business bright and professional.", type: "shopfront" },
@@ -48,7 +48,6 @@ $$(".steps button").forEach(b => b.addEventListener("click", () => {
   $("#hero-h").textContent = need.h;
   $("#hero-p").textContent = need.p;
   $("#hero-quote").dataset.type = need.type;
-  $$(".sash").forEach(s => s.getAnimations().forEach(a => { if (a.animationName) { a.cancel(); a.play(); } }));
   // On phones the tabs sit below the words, so bring the change into view
   if ($("#hero-h").getBoundingClientRect().top < head.offsetHeight) scrollTo({ top: 0 });
 }));
@@ -57,9 +56,13 @@ addEventListener("resize", () => {
   if (innerWidth !== lastWidth) { lastWidth = innerWidth; $(".hero-text").style.minHeight = ""; }
 });
 
-/* Hero glass: reflection follows the pointer */
+/* About us window: swings shut when it comes into view, and the reflection follows the pointer */
 const frame = $("#frame");
-$(".hero").addEventListener("pointermove", e => {
+frame.classList.add("wait");
+new IntersectionObserver(([e], io) => {
+  if (e.isIntersecting) { frame.classList.remove("wait"); io.disconnect(); }
+}, { threshold: .35 }).observe(frame);
+$(".about").addEventListener("pointermove", e => {
   if (e.pointerType === "mouse") frame.style.setProperty("--glint", `${(e.clientX / innerWidth - .5) * -90}%`);
 });
 
@@ -113,9 +116,13 @@ box.addEventListener("keydown", e => {
 const TYPES = {
   "sliding-window":   { name: "Sliding window", w: 1500, h: 1200, pane: 900, mark: "slide" },
   "casement":         { name: "Casement or top-hung window", w: 1200, h: 1200, pane: 650, mark: "hinge" },
+  "toilet-window":    { name: "Toilet window", w: 600, h: 600, pane: 700, mark: "hinge" },
   "floor-to-ceiling": { name: "Floor-to-ceiling window", w: 2400, h: 2400, pane: 900 },
-  "sliding-door":     { name: "Sliding door", w: 2400, h: 2100, pane: 1200, mark: "slide" },
+  "single-door":      { name: "Single door", w: 900, h: 2100, pane: 1200, mark: "fold" },
+  "double-door":      { name: "Double hinged door", w: 1800, h: 2100, pane: 900, mark: "fold" },
+  "sliding-door":     { name: "Vista sliding door", w: 4000, h: 2100, pane: 1000, mark: "slide", sidelights: true },
   "folding-door":     { name: "Folding door", w: 3000, h: 2100, pane: 800, mark: "fold" },
+  "driveway-gate":    { name: "Driveway gate", w: 4000, h: 1800, pane: 2000, mark: "bars" },
   "shopfront":        { name: "Shopfront or office partition", w: 4000, h: 2700, pane: 1200 },
   "shower":           { name: "Shower cubicle", w: 900, h: 1900, pane: 500 },
   "custom":           { name: "Custom frame", w: 1500, h: 2100, pane: 800, mark: "cross" },
@@ -138,8 +145,10 @@ function draw() {
   for (let i = 0; i < n; i++) {
     const px = x + b + i * pw, py = y + b, gw = Math.max(pw - b, 2), gh = Math.max(H - 2 * b, 2);
     const cx = px + gw / 2, cy = py + gh / 2, a = Math.min(gw * .28, 22), dir = i % 2 ? -1 : 1;
-    s += `<rect x="${px}" y="${py}" width="${gw}" height="${gh}" fill="${GLASS[f.glass.value]}"/>`;
-    const line = {
+    s += `<rect x="${px}" y="${py}" width="${gw}" height="${gh}" fill="${t.mark === "bars" ? "#DCE6ED" : GLASS[f.glass.value]}"/>`;
+    if (t.mark === "bars") for (let g = 6; g < gw - 4; g += 12) s += `<rect x="${px + g}" y="${py}" width="5" height="${gh}" fill="${c}"/>`;
+    const fixed = t.sidelights && n > 2 && (i === 0 || i === n - 1);
+    const line = !fixed && {
       slide: `M${cx - a * dir} ${cy}h${2 * a * dir}m${-6 * dir} -6l${6 * dir} 6l${-6 * dir} 6`,
       hinge: `M${px} ${py + gh}L${cx} ${py}L${px + gw} ${py + gh}`,
       fold: `M${dir > 0 ? px : px + gw} ${py}L${dir > 0 ? px + gw : px} ${cy}L${dir > 0 ? px : px + gw} ${py + gh}`,
@@ -153,6 +162,24 @@ function draw() {
     + `<text transform="translate(${lx - 9} ${y + H / 2}) rotate(-90)" text-anchor="middle" fill="#fff">${h} mm</text>`;
   $("#drawing").innerHTML = s;
   $("#summary").textContent = `${f.qty.value || 1} × ${t.name}, ${w} × ${h} mm`;
+  $("#glass").hidden = t.mark === "bars";
+  showGuide();
+}
+/* Guide price, read from the starting prices list on the page */
+function guide() {
+  const row = $(`#prices [data-for~="${f.type.value}"]`);
+  if (!row) return null;
+  const { from, to, w, h } = row.dataset, usd = n => (+n).toLocaleString("en-US");
+  return {
+    each: to ? `about US$${usd(from)}–${usd(to)} each` : `from ${"about" in row.dataset ? "about " : ""}US$${usd(from)} each`,
+    size: w ? ("about" in row.dataset ? `, for a ${w} × ${h} mm size` : `, up to ${w} × ${h} mm`) : "",
+    bigger: w && (+f.w.value > +w || +f.h.value > +h),
+  };
+}
+function showGuide() {
+  const g = guide();
+  $("#estimate").textContent = !g ? "We'll work out a price for this one with you."
+    : `Guide price: ${g.each}${g.size}. ${g.bigger ? "Yours is bigger, so expect to pay more." : "Estimate only."}`;
 }
 function setType(key) {
   f.type.value = key;
@@ -184,10 +211,12 @@ form.addEventListener("submit", e => {
     `• ${f.qty.value} × ${TYPES[f.type.value].name}`,
     `• Size: about ${f.w.value} mm wide × ${f.h.value} mm high`,
     `• Frame colour: ${f.colour.value}`,
-    `• Glass: ${f.glass.value}`,
+    ...($("#glass").hidden ? [] : [`• Glass: ${f.glass.value}`]),
     `• House plans: ${f.plans.value}`,
   ];
   if (f.notes.value.trim()) lines.push(`• Notes: ${f.notes.value.trim()}`);
+  const g = guide();
+  if (g) lines.push(`• Guide price on the website: ${g.each}${g.size}`);
   window.open(waLink(lines.join("\n")), "_blank", "noopener");
 });
 setType("sliding-window");

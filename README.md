@@ -2,6 +2,10 @@
 
 A static website: plain HTML, CSS and JavaScript, with nothing to install or build. Open `index.html`, or upload the folder to any web host.
 
+## Changing prices
+
+Prices are in the "Starting prices" list in `index.html`. Change the text and the `data-from` / `data-to` numbers on the same line; the quote form reads its guide price from those. Then run `python3 tools/build.py`.
+
 ## Replacing photos
 
 Save the new photo in `photos/` under the same file name, then run:

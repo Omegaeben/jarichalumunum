@@ -6,8 +6,9 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 
 **Top of the page**
 
-- [x] Full-width job photo, fine lines and stepped tabs like the Rebuilders template, with the opening window kept on top
+- [x] Full-width job photo, fine lines and stepped tabs like the Rebuilders template
 - [x] Homes, Businesses and Repairs tabs that change the photo, the words and the quote form
+- [x] Opening window moved from the top of the page to About us
 - [x] "Based in Beitbridge, working across Zimbabwe"
 
 **Lighter pages for slow connections**
@@ -27,10 +28,12 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [x] WhatsApp link on each product card with a ready-written message
 - [x] WhatsApp and Call bar fixed to the bottom of the screen on phones
 - [x] Glass type and house plans in the quote form
+- [x] Starting prices list, and a guide price in the quote form marked as an estimate
 
 ## 2. Waiting for information from Jaricha
 
-- [ ] Price estimate in the quote form, marked "estimate only": needs a rough rate per square metre for each product
+- [ ] Prices still missing: shopfronts, floor-to-ceiling windows, showers, custom frames and repairs
+- [ ] A photo of a driveway gate
 - [ ] Testimonials: needs two or three real customer quotes, with permission
 - [ ] Suburb and month/year on gallery photos: needs the details for each job
 - [ ] Company numbers, such as years in business or jobs completed: needs true figures
