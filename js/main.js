@@ -6,7 +6,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 $("#year").textContent = new Date().getFullYear();
-$$("[data-wa]").forEach(a => { a.href = waLink("Hello Jaricha, I'd like a quote for aluminium windows or doors."); });
+$$("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa || "Hello Jaricha, I'd like a quote for aluminium windows or doors."); });
 
 /* Menu */
 const menuBtn = $(".menu-btn"), nav = $("#nav");
@@ -24,6 +24,39 @@ const spy = new IntersectionObserver(entries => entries.forEach(e => {
 }), { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach(s => spy.observe(s));
 
+/* Header: see-through over the hero, solid after scrolling */
+const head = $(".header"), shade = () => head.classList.toggle("clear", scrollY < 60);
+addEventListener("scroll", shade, { passive: true });
+shade();
+
+/* Hero tabs: change the photo and words, then open the window again */
+const NEEDS = {
+  homes: { h: $("#hero-h").textContent, p: $("#hero-p").textContent, type: "casement" },
+  businesses: { h: "Smart glass fronts for shops and offices", p: "Shopfronts, entrances and office partitions that keep your business bright and professional.", type: "shopfront" },
+  repairs: { h: "Fitted properly, and repaired when you need it", p: "We fit the frames we make, and we repair aluminium and glass too.", type: "repairs" },
+};
+$$(".steps button").forEach(b => b.addEventListener("click", () => {
+  const need = NEEDS[b.dataset.need], words = $(".hero-text");
+  words.style.minHeight = `${words.offsetHeight}px`; // so the tabs stay put when the text gets shorter
+  $$(".steps button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".bg picture").forEach(p => {
+    const on = p.dataset.bg === b.dataset.need;
+    // The other photos download only when someone asks for them
+    if (on) $$("[data-srcset]", p).forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute("data-srcset"); });
+    p.classList.toggle("on", on);
+  });
+  $("#hero-h").textContent = need.h;
+  $("#hero-p").textContent = need.p;
+  $("#hero-quote").dataset.type = need.type;
+  $$(".sash").forEach(s => s.getAnimations().forEach(a => { if (a.animationName) { a.cancel(); a.play(); } }));
+  // On phones the tabs sit below the words, so bring the change into view
+  if ($("#hero-h").getBoundingClientRect().top < head.offsetHeight) scrollTo({ top: 0 });
+}));
+let lastWidth = innerWidth; // phones fire resize when the address bar hides, so check the width really changed
+addEventListener("resize", () => {
+  if (innerWidth !== lastWidth) { lastWidth = innerWidth; $(".hero-text").style.minHeight = ""; }
+});
+
 /* Hero glass: reflection follows the pointer */
 const frame = $("#frame");
 $(".hero").addEventListener("pointermove", e => {
@@ -33,7 +66,7 @@ $(".hero").addEventListener("pointermove", e => {
 /* Product drawings: open on hover or focus; on touch screens, open once as they scroll in */
 $$(".card").forEach(card => {
   const live = on => card.classList.toggle("live", on);
-  card.addEventListener("pointerenter", () => live(true));
+  card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") live(true); });
   card.addEventListener("pointerleave", () => live(false));
   card.addEventListener("focusin", () => live(true));
   card.addEventListener("focusout", () => live(false));
@@ -52,7 +85,7 @@ function show(i) {
   const list = visible();
   current = (i + list.length) % list.length;
   const img = $("img", list[current]);
-  $("#lb-img").src = img.src;
+  $("#lb-img").src = img.src; // the largest copy
   $("#lb-img").alt = img.alt;
   $("#lb-cap").textContent = $("span", list[current]).textContent;
   $(".lb-nav").hidden = list.length < 2;
@@ -89,6 +122,7 @@ const TYPES = {
   "repairs":          { name: "Installation or repair", w: 1200, h: 1200, pane: 900 },
 };
 const COLOURS = { "Dark": "#11171B", "Light": "#F4F6F7", "Not sure yet": "#8E9BA5" };
+const GLASS = { "Clear": "#BFDCEB", "Frosted": "#E9EFF2", "Tinted": "#6F8794", "Not sure yet": "#BFDCEB" };
 const form = $("#builder"), f = form.elements;
 f.type.innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join("");
 
@@ -104,7 +138,7 @@ function draw() {
   for (let i = 0; i < n; i++) {
     const px = x + b + i * pw, py = y + b, gw = Math.max(pw - b, 2), gh = Math.max(H - 2 * b, 2);
     const cx = px + gw / 2, cy = py + gh / 2, a = Math.min(gw * .28, 22), dir = i % 2 ? -1 : 1;
-    s += `<rect x="${px}" y="${py}" width="${gw}" height="${gh}" fill="#BFDCEB"/>`;
+    s += `<rect x="${px}" y="${py}" width="${gw}" height="${gh}" fill="${GLASS[f.glass.value]}"/>`;
     const line = {
       slide: `M${cx - a * dir} ${cy}h${2 * a * dir}m${-6 * dir} -6l${6 * dir} 6l${-6 * dir} 6`,
       hinge: `M${px} ${py + gh}L${cx} ${py}L${px + gw} ${py + gh}`,
@@ -150,16 +184,22 @@ form.addEventListener("submit", e => {
     `• ${f.qty.value} × ${TYPES[f.type.value].name}`,
     `• Size: about ${f.w.value} mm wide × ${f.h.value} mm high`,
     `• Frame colour: ${f.colour.value}`,
+    `• Glass: ${f.glass.value}`,
+    `• House plans: ${f.plans.value}`,
   ];
   if (f.notes.value.trim()) lines.push(`• Notes: ${f.notes.value.trim()}`);
   window.open(waLink(lines.join("\n")), "_blank", "noopener");
 });
 setType("sliding-window");
 
-/* Hide the floating button where a WhatsApp button is already on screen */
+/* Hide the floating button where a WhatsApp button is already on screen; the phone bar hides only over the quote form */
 const float = $(".wa-float"), near = new Set();
 const fio = new IntersectionObserver(es => {
   es.forEach(e => near[e.isIntersecting ? "add" : "delete"](e.target));
   float.classList.toggle("away", near.size > 0);
 });
 [$(".hero"), $("#quote"), $("#contact")].forEach(s => fio.observe(s));
+new IntersectionObserver(([e]) => $(".bar").classList.toggle("away", e.isIntersecting), { rootMargin: "-50% 0px -40% 0px" }).observe($("#quote"));
+
+/* Keep a copy on the phone for repeat visits and poor signal */
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js"));

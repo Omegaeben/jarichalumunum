@@ -2,9 +2,23 @@
 
 A static website: plain HTML, CSS and JavaScript, with nothing to install or build. Open `index.html`, or upload the folder to any web host.
 
-## Replacing placeholder photos
+## Replacing photos
 
-Save your photo in `assets/img/` under the same file name as the placeholder. It appears straight away, cropped to fit. Then remove "(placeholder)" from that image's `alt` text in `index.html`.
+Save the new photo in `photos/` under the same file name, then run:
+
+```bash
+pip install Pillow
+```
+
+```bash
+python3 tools/build.py
+```
+
+This makes the small WebP copies the site uses (`assets/img/`) and stamps a new version. Also run it after any change to `index.html`, `css/style.css` or `js/main.js`, because phones keep a saved copy of the site (`sw.js`) and only update when the version changes.
+
+The three big photos behind the top of the page are `hero-homes`, `hero-businesses` and `hero-repairs`, each with a tall `-phone` version.
+
+Placeholders still to replace:
 
 | File | What to show | Suggested size |
 | --- | --- | --- |

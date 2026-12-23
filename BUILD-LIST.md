@@ -2,25 +2,31 @@
 
 Reference for look and feel: the Rebuilders template (https://html.vikinglab.agency/rebuilders/index.html), without its Bootstrap, icon fonts or slider libraries.
 
-## 1. Ready to build
+## 1. Built
+
+**Top of the page**
+
+- [x] Full-width job photo, fine lines and stepped tabs like the Rebuilders template, with the opening window kept on top
+- [x] Homes, Businesses and Repairs tabs that change the photo, the words and the quote form
+- [x] "Based in Beitbridge, working across Zimbabwe"
 
 **Lighter pages for slow connections**
 
-- [ ] Save photos as WebP, with smaller copies for phones
-- [ ] Load fewer photos at the start
-- [ ] Target: first load on a phone about 250 KB (now 1.4 MB), whole page under 1.5 MB (now 4.4 MB)
+- [x] WebP photos with smaller copies for phones, loaded only when needed
+- [x] Smaller heading font
+- [x] Saved copy on the visitor's phone for repeat visits and poor signal (works once the site is online with https)
 
 **Interaction**
 
-- [ ] Press feedback on buttons
-- [ ] Hover effects only for mouse users, so nothing sticks on touch screens
-- [ ] Cards lift and arrows nudge on hover
-- [ ] Movement uses `transform` and `opacity` only, 150–300 ms, and stays off for visitors who prefer reduced motion
+- [x] Button wipe with turning arrow, glass shine on photos, card lift with photo zoom and dropping arrow
+- [x] Hover effects only for mouse users; press feedback for touch
+- [x] Movement uses `transform` and `opacity`, and stays off for visitors who prefer reduced motion
 
 **WhatsApp enquiries**
 
-- [ ] "Quote this" button on each product card, opening a ready-written message
-- [ ] Extra quote options: glass type, and whether plans are ready
+- [x] WhatsApp link on each product card with a ready-written message
+- [x] WhatsApp and Call bar fixed to the bottom of the screen on phones
+- [x] Glass type and house plans in the quote form
 
 ## 2. Waiting for information from Jaricha
 
@@ -31,6 +37,9 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Email address and opening hours
 - [ ] Photos: Prophet, a customer with house plans, going through a quote
 - [ ] Email copy of each enquiry: needs the email address and a form service
+- [ ] Trust badges: only registrations Jaricha confirms it holds (company registration, tax clearance, CIFOZ, NSSA)
+- [ ] WhatsApp Business and Google Business Profile: set up by Jaricha; greeting, quick replies and profile text can be drafted
+- [ ] Hosting: choose where the site goes online (Cloudflare's free plan would suit it)
 
 ## 3. To decide
 
@@ -39,4 +48,5 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 ## Left out for now
 
 - Blog and newsletter, unless someone will keep them updated
-- Three-slide banner, because it adds weight
+- Self-moving slides; the tabs at the top change only when tapped
+- Floating badges, pulsing rings, scrolling banners and scroll fade-ins, because they use battery and distract from the photos
