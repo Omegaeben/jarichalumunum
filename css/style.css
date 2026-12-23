@@ -46,9 +46,10 @@ p{max-width:62ch;text-wrap:pretty}
 .topbar a{white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;min-height:42px}
 .topbar .ic{color:var(--gold)}
 .header{position:sticky;top:0;z-index:20;background:var(--oxford);border-bottom:1px solid rgb(255 255 255/.2);transition:background-color .25s}
-.header.clear{background:rgb(1 27 47/.42)}
+/* Over the hero the menu blur fades out, so the photo has no edge across it */
+.header.clear{border-color:transparent;background:linear-gradient(rgb(1 27 47/.6),transparent) border-box}
 /* Frosted glass behind the menu; on its own layer so the phone menu is not affected */
-.header.clear::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.header.clear::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px}
 .logo img{width:clamp(210px,20vw,272px)}
 .nav{display:flex;align-items:center;gap:clamp(.9rem,1.8vw,1.8rem)}
@@ -56,9 +57,9 @@ p{max-width:62ch;text-wrap:pretty}
 .nav .btn{min-height:46px}
 .menu-btn{display:none}
 
-/* Hero: photo of our own work, fine lines like glazing bars, and stepped tabs */
+/* Hero: photo of our own work, and stepped tabs */
 .hero{--step:68px;position:relative;margin-top:-79px;background:var(--oxford);overflow:hidden;overflow:clip}
-.bg,.bg picture,.lines{position:absolute;inset:0}
+.bg,.bg picture{position:absolute;inset:0}
 .bg{overflow:hidden;overflow:clip}
 .bg picture{opacity:0;transition:opacity .35s ease-out}
 .bg .on{opacity:1}
@@ -69,8 +70,7 @@ p{max-width:62ch;text-wrap:pretty}
 .bg [data-bg=repairs]{--x:.8%}
 .hero.away .bg img{animation-play-state:paused}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(1 27 47/.9),rgb(1 27 47/.62) 45%,rgb(1 27 47/.1))}
-.lines,.steps{display:grid;grid-template-columns:1fr 1fr 1fr}
-.lines i{border-right:1px solid rgb(255 255 255/.24)}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr}
 .hero .wrap{position:relative;z-index:2;padding-block:calc(79px + clamp(2.5rem,5vw,4.5rem)) calc(var(--step)*3 + 2.5rem)}
 .hero h1{color:#fff;max-width:19ch}
 .hero-text{min-height:22rem}
@@ -87,7 +87,7 @@ p{max-width:62ch;text-wrap:pretty}
 
 /* Each tab sits one step higher than the last, with the page showing underneath */
 .steps{position:absolute;inset:auto 0 0;z-index:3;align-items:end}
-.steps button{position:relative;isolation:isolate;height:var(--step);margin-bottom:calc(var(--step)*var(--up,0));padding:0 .5rem;border:0;border-top:1px solid rgb(255 255 255/.24);background:rgb(1 27 47/.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 clamp(1rem,1.7vw,1.35rem)/1.2 Archivo,sans-serif;font-stretch:112%}
+.steps button{position:relative;isolation:isolate;height:var(--step);margin-bottom:calc(var(--step)*var(--up,0));padding:0 .5rem;border:0;background:rgb(1 27 47/.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 clamp(1rem,1.7vw,1.35rem)/1.2 Archivo,sans-serif;font-stretch:112%}
 .steps button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease)}
 .steps button::after{content:"";position:absolute;inset:100% 0 auto;height:calc(var(--step)*var(--up,0));background:#fff}
 .steps button:nth-child(2){--up:1}.steps button:nth-child(3){--up:2}
@@ -444,11 +444,6 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
   .hero{--step:54px}
   .hero .wrap{padding-bottom:calc(var(--step)*3 + 1.8rem)}
   .hero-text{min-height:0}
-  /* One unbroken photo on phones: no bar lines, and the menu blur fades out instead of ending in an edge */
-  .lines{display:none}
-  .header.clear{border-color:transparent;background:linear-gradient(rgb(1 27 47/.6),transparent) border-box}
-  .header.clear::before{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-  .steps button{border-top-color:transparent}
   .bg::after{background:linear-gradient(rgb(1 27 47/.82),rgb(1 27 47/.6))}
   .frame{width:min(100% - 18px,460px);margin-inline:auto}
   .footer .wrap,.cta{grid-template-columns:1fr}
