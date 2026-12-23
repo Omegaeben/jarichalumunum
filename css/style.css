@@ -295,8 +295,8 @@ figcaption{padding:.9rem 0;text-align:center;font-weight:650;font-size:1.15rem}
 .lb-nav button{min-height:46px;padding:.5rem 1.2rem;border:1px solid rgb(255 255 255/.5);background:none;color:#fff;border-radius:3px;font-weight:600}
 
 /* A flash of light across the glass */
-/* Light blue glass tint over a photo, under its label and the flash of light */
-.shot::before,.gallery button::before,.style-grid a::before{content:"";position:absolute;inset:0;z-index:1;background:rgb(120 195 240/.3);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
+/* Dark blue tint over a photo, under its label and the flash of light */
+.shot::before,.gallery button::before,.style-grid a::before{content:"";position:absolute;inset:0;z-index:1;background:rgb(0 36 60/.78);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
 .gallery span,.style-grid span,.go{z-index:2}
 .style-grid span{position:relative;background:#fff}
 .shot::after,.gallery button::after,.style-grid a::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);transform:translateX(-101%);pointer-events:none}
