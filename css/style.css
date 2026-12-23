@@ -532,13 +532,13 @@ dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 
 /* Phone bar: the same navy and edge as the header, holding two glass pills. */
 .bar{gap:.6rem;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--oxford);border-top:1px solid rgb(255 255 255/.2);box-shadow:0 -10px 24px rgb(1 27 47/.35)}
-/* flat brand colour, a fine even rim, and two slanted streaks like light on a window pane */
+/* gold glass and clear smoky glass, each with a fine rim, a soft inner glow and a bar of light along the top */
 .bar a,.bar a:first-child{flex:1}
 .bar a{position:relative;isolation:isolate;overflow:hidden;min-height:50px;border-radius:99px;transition:transform .15s ease-out;
-  box-shadow:inset 0 0 0 1px rgb(255 255 255/.55),2px 5px 12px -2px rgb(0 0 0/.6)}
-.bar a::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 15px,rgb(255 255 255/var(--shine)) 15.5px 29px,transparent 29.5px 33px,rgb(255 255 255/var(--shine)) 33.5px 37px,transparent 37.5px)}
-.bar a:first-child{background:var(--gold);--shine:.5}
-.bar a:last-child{background:#0A5C94;--shine:.26}
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.55),inset 0 0 10px rgb(255 255 255/.22),0 6px 14px -4px rgb(0 0 0/.6)}
+.bar a::before{content:"";position:absolute;z-index:-1;inset:4px 14px auto;height:14px;border-radius:99px;pointer-events:none;background:rgb(255 255 255/var(--shine))}
+.bar a:first-child{background:var(--gold);--shine:.4}
+.bar a:last-child{background:rgb(120 190 235/.24);--shine:.14}
 .foot-logo{display:block;width:fit-content}
 
 /* Phones: the header slides away while scrolling down */
