@@ -46,7 +46,9 @@ p{max-width:62ch;text-wrap:pretty}
 .topbar a{white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;min-height:42px}
 .topbar .ic{color:var(--gold)}
 .header{position:sticky;top:0;z-index:20;background:var(--oxford);border-bottom:1px solid rgb(255 255 255/.2);transition:background-color .25s}
-.header.clear{background:rgb(1 27 47/.5)}
+.header.clear{background:rgb(1 27 47/.42)}
+/* Frosted glass behind the menu; on its own layer so the phone menu is not affected */
+.header.clear::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px}
 .logo img{width:clamp(210px,20vw,272px)}
 .nav{display:flex;align-items:center;gap:clamp(.9rem,1.8vw,1.8rem)}
@@ -73,7 +75,7 @@ p{max-width:62ch;text-wrap:pretty}
 
 /* Each tab sits one step higher than the last, with the page showing underneath */
 .steps{position:absolute;inset:auto 0 0;z-index:3;align-items:end}
-.steps button{position:relative;isolation:isolate;height:var(--step);margin-bottom:calc(var(--step)*var(--up,0));padding:0 .5rem;border:0;border-top:1px solid rgb(255 255 255/.24);background:rgb(1 27 47/.8);color:#fff;font:700 clamp(1rem,1.7vw,1.35rem)/1.2 Archivo,sans-serif;font-stretch:112%}
+.steps button{position:relative;isolation:isolate;height:var(--step);margin-bottom:calc(var(--step)*var(--up,0));padding:0 .5rem;border:0;border-top:1px solid rgb(255 255 255/.24);background:rgb(1 27 47/.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 clamp(1rem,1.7vw,1.35rem)/1.2 Archivo,sans-serif;font-stretch:112%}
 .steps button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease)}
 .steps button::after{content:"";position:absolute;inset:100% 0 auto;height:calc(var(--step)*var(--up,0));background:#fff}
 .steps button:nth-child(2){--up:1}.steps button:nth-child(3){--up:2}
