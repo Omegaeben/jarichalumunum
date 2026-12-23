@@ -30,6 +30,18 @@ const head = $(".header"), shade = () => head.classList.toggle("clear", scrollY 
 addEventListener("scroll", shade, { passive: true });
 shade();
 
+/* Phones: the header and the WhatsApp bar slide away on the way down and return on the way up */
+let lastY = scrollY;
+const tuck = on => document.documentElement.classList.toggle("tucked", on);
+addEventListener("scroll", () => {
+  const y = Math.min(Math.max(scrollY, 0), document.documentElement.scrollHeight - innerHeight); // ignore the bounce at either end
+  if (y < 120 || nav.classList.contains("open")) tuck(false);
+  else if (Math.abs(y - lastY) < 8) return; // a resting thumb is not a scroll
+  else tuck(y > lastY);
+  lastY = y;
+}, { passive: true });
+head.addEventListener("focusin", () => tuck(false)); // never hide what the keyboard is on
+
 /* Hero tabs: change the photo and words */
 const NEEDS = {
   homes: { h: $("#hero-h").textContent, p: $("#hero-p").textContent, type: "casement" },
