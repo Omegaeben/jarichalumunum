@@ -88,6 +88,30 @@ picks.forEach(pick => $("button", pick).addEventListener("click", () => {
   setTimeout(() => pick.classList.toggle("live", pick.classList.contains("open")), 450); // then its drawing moves
 }));
 
+/* Photos inside each product: the arrow steps along and loops; on phones they can also be swiped */
+const views = $$(".view").map(view => {
+  const strip = $(".strip", view), pics = $$("img", strip), next = $(".next", view), count = $(".count", view);
+  let at = 0, timer;
+  const ready = () => { pics[(at + 1) % pics.length].loading = "eager"; }; // fetch one photo ahead
+  const mark = () => { count.textContent = `${at + 1}/${pics.length}`; ready(); };
+  if (next) {
+    next.addEventListener("click", () => {
+      at = (at + 1) % pics.length;
+      strip.scrollTo({ left: at * strip.clientWidth, behavior: calm.matches || at === 0 ? "instant" : "smooth" });
+      mark();
+    });
+    strip.addEventListener("scroll", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (strip.clientWidth) { at = Math.round(strip.scrollLeft / strip.clientWidth); mark(); }
+      }, 120);
+    }, { passive: true });
+  }
+  return ready;
+});
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { views[0](); io.disconnect(); } }).observe($("#picks"));
+picks.forEach((p, i) => $("button", p).addEventListener("click", () => views[i]()));
+
 /* Gallery */
 const shots = $$(".gallery button"), box = $("#lightbox");
 let current = 0;
@@ -114,14 +138,16 @@ const gallery = $("#gallery"), more = $("#more");
 let category = "all", expanded = false;
 function shorten() {
   gallery.classList.toggle("short", category === "all" && !expanded);
-  more.hidden = category !== "all";
-  more.textContent = expanded ? "Show fewer photos" : `Show all ${shots.length} photos`;
-  more.setAttribute("aria-expanded", expanded);
+  const full = category === "all" && expanded;
+  more.hidden = false;
+  more.textContent = full ? "Show fewer photos" : `Show all ${shots.length} photos`;
+  more.setAttribute("aria-expanded", full);
 }
 more.addEventListener("click", () => {
-  expanded = !expanded;
-  shorten();
-  if (expanded) shots[9].focus({ preventScroll: true });
+  const filtered = category !== "all";
+  expanded = filtered || !expanded;
+  filter("all");
+  if (expanded && !filtered) shots[9].focus({ preventScroll: true });
   else $("#work").scrollIntoView();
 });
 shorten();
@@ -134,7 +160,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }), { rootMargin: "0px 0px -8% 0px" });
   shots.forEach(s => { s.classList.add("wait"); rise.observe(s); s.addEventListener("animationend", () => s.classList.remove("rise")); });
 }
-$$(".filters button").forEach(b => b.addEventListener("click", () => filter(b.dataset.filter)));
+$$(".filters button").forEach(b => b.addEventListener("click", () => filter(b.dataset.filter === category ? "all" : b.dataset.filter)));
 shots.forEach(s => s.addEventListener("click", () => show(visible().indexOf(s))));
 $$("[data-open]").forEach(p => p.addEventListener("click", () => {
   filter("all");
