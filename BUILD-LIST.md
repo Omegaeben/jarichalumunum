@@ -39,7 +39,7 @@ Reference for look and feel: the Rebuilders template (https://html.vikinglab.age
 - [ ] Years in business (114 projects completed is already on the site)
 - [ ] Email address
 - [ ] Closing time and opening days (the site says "Open from 8am")
-- [ ] Photo of Prophet
+- [x] Photo of Prophet
 - [ ] Email copy of each enquiry: needs the email address and a form service
 - [ ] Trust badges: only registrations Jaricha confirms it holds (company registration, tax clearance, CIFOZ, NSSA)
 - [ ] WhatsApp Business and Google Business Profile: set up by Jaricha; greeting, quick replies and profile text can be drafted
