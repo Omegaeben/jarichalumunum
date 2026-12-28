@@ -41,3 +41,5 @@ Some pictures are examples, not photos of Jaricha's own work: the `hero-` files,
 
 Production branch `claude/cool-noether-i50onp`, build command `sh tools/publish.sh`, output directory `dist`. No framework preset.
 Every push publishes the site. The script copies only the website, so notes and original photos stay out.
+
+Live address: https://jarichaframes.co.zw/ (`www` works too). DNS is managed in Cloudflare; email stays on the Webzim server, so its records must remain "DNS only".
