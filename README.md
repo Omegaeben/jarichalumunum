@@ -36,3 +36,8 @@ Some pictures are examples, not photos of Jaricha's own work: the `hero-` files,
 - **Email:** ready to fill in under "TO ADD" in the contact section of `index.html`.
 - **Opening hours:** the site says "Open from 8am"; the days and closing time are still needed.
 - **WhatsApp number:** set at the top of `js/main.js`, and in the `wa.me` links in `index.html`. It uses Alfred's first number from the flier, +263 772 318 431.
+
+## Hosting on Cloudflare Pages
+
+Production branch `claude/cool-noether-i50onp`, build command `sh tools/publish.sh`, output directory `dist`. No framework preset.
+Every push publishes the site. The script copies only the website, so notes and original photos stay out.
